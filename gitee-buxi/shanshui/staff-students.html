@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学员管理 · 善水教育员工平台</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+/* ============================================================
+   善水教育 · 员工平台（学员管理 / 学员列表）
+   ============================================================ */
+:root{
+  --ink:#15262b;
+  --ink-2:#41565d;
+  --ink-3:#7a8d93;
+  --water:#0e5c66;
+  --water-deep:#083c45;
+  --water-soft:#e8f1f2;
+  --line:#e5eaeb;
+  --bg:#f4f6f6;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+/* 顶部 */
+.top{
+  position:sticky;top:0;z-index:20;height:58px;background:var(--water-deep);color:#fff;
+  display:flex;align-items:center;padding:0 26px;gap:14px;
+}
+.top-logo{width:34px;height:34px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.top-logo img{width:100%;height:100%;object-fit:contain}
+.top-name{font-size:14.5px;letter-spacing:.1em;font-weight:600;white-space:nowrap}
+.top-name small{font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.06em;margin-left:10px;font-size:11.5px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:12.5px;color:rgba(255,255,255,.7)}
+.top-right .who b{color:#fff;font-weight:600}
+.top-right .out{color:rgba(255,255,255,.55);border-left:1px solid rgba(255,255,255,.16);padding-left:18px}
+.top-right .out:hover{color:#fff}
+
+/* 布局 */
+.layout{display:grid;grid-template-columns:196px 1fr;min-height:calc(100vh - 58px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 0}
+.side a{
+  display:flex;align-items:center;gap:10px;padding:11px 26px;font-size:13.5px;color:var(--ink-2);
+  border-left:2px solid transparent;transition:background .18s,color .18s;
+}
+.side a:hover{background:#f7f9f9;color:var(--water-deep)}
+.side a.active{background:var(--water-soft);color:var(--water-deep);border-left-color:var(--water);font-weight:600}
+.side .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+.side .sep{margin:14px 26px;border-top:1px solid var(--line)}
+
+.main{padding:24px 30px 70px;max-width:1200px}
+.crumb{font-size:12px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:16px}
+.crumb b{color:var(--ink-2);font-weight:500}
+.page-title{font-size:19px;font-weight:700;color:var(--water-deep);letter-spacing:.04em;margin-bottom:4px}
+.page-sub{font-size:12px;color:var(--ink-3);margin-bottom:20px}
+
+/* 筛选条 */
+.filters{
+  background:#fff;border:1px solid var(--line);padding:14px 18px;margin-bottom:14px;
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+}
+.filters input,.filters select{
+  height:36px;border:1px solid var(--line);background:#fafbfb;color:var(--ink);
+  padding:0 12px;font-size:12.5px;font-family:var(--sans);border-radius:2px;outline:none;
+}
+.filters input{width:220px}
+.filters input:focus,.filters select:focus{border-color:var(--water);background:#fff}
+.filters .btn{
+  height:36px;padding:0 18px;border:0;background:var(--water-deep);color:#fff;
+  font-size:12.5px;letter-spacing:.08em;cursor:pointer;border-radius:2px;font-family:var(--sans);
+}
+.filters .btn:hover{background:var(--water)}
+.filters .total{margin-left:auto;font-size:12px;color:var(--ink-3)}
+
+/* 表格 */
+.card{background:#fff;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th{
+  text-align:left;font-weight:500;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;
+  padding:12px 18px;background:#fafbfb;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:13px 18px;border-bottom:1px solid #f0f3f3;font-size:13px;color:var(--ink-2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfcfc}
+td.name{color:var(--ink);font-weight:600}
+td.name span{font-weight:400;color:var(--ink-3);font-size:11.5px;margin-left:6px}
+td.num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+td.old{color:#9aa9ad}
+.tag{display:inline-block;padding:2px 9px;font-size:11.5px;border-radius:2px;letter-spacing:.04em}
+.tag.ok{background:#ecf4ee;color:#3f7a52}
+.tag.leave{background:#fdf3e3;color:#9a6b1f}
+.tag.pause{background:#eef1f2;color:#5c6f75}
+td.op a{color:var(--water);font-size:12.5px}
+td.op a:hover{text-decoration:underline}
+
+/* 分页 */
+.pager{display:flex;align-items:center;gap:8px;padding:14px 18px;font-size:12px;color:var(--ink-3)}
+.pager .pg{
+  min-width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);padding:0 8px;
+}
+.pager .pg.cur{background:var(--water-deep);border-color:var(--water-deep);color:#fff}
+.pager .pg:hover:not(.cur){border-color:var(--water);color:var(--water)}
+
+.foot{font-size:11.5px;color:#a9b7bb;padding:14px 2px 0;line-height:2}
+
+/* 系统提示 */
+.sys-toast{
+  position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);
+  background:#2b3a3f;color:#fff;font-size:12.5px;letter-spacing:.02em;
+  padding:10px 20px;border-radius:2px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:60;
+}
+.sys-toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{display:flex;overflow-x:auto;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line)}
+  .side a{border-left:0;border-bottom:2px solid transparent;padding:10px 14px;white-space:nowrap}
+  .side .sep{display:none}
+  .main{padding:18px 14px 50px}
+  .filters input{width:100%}
+  .filters .total{margin-left:0}
+  .top-name small{display:none}
+  .top-right .who{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="top-logo"><img src="../assets/logo-icon.png" alt="善水教育"></span>
+  <span class="top-name">善水教育 · 员工平台<small>EMPLOYEE PORTAL</small></span>
+  <div class="top-right">
+    <span class="who"><b>许静</b> · 学管师 · 城东校区</span>
+    <a class="out" href="staff.html">退出</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side">
+    <a href="staff-home.html"><span class="dot"></span>工作台</a>
+    <a href="staff-students.html" class="active"><span class="dot"></span>学员管理</a>
+    <a href="staff-module.html?m=attendance"><span class="dot"></span>考勤管理</a>
+    <a href="staff-module.html?m=renewal"><span class="dot"></span>续费提醒</a>
+    <a href="staff-module.html?m=callback"><span class="dot"></span>回访记录</a>
+    <a href="staff-module.html?m=discipline"><span class="dot"></span>违纪处理</a>
+    <div class="sep"></div>
+    <a href="staff-module.html?m=notice"><span class="dot"></span>通知公告</a>
+    <a href="staff-module.html?m=profile"><span class="dot"></span>个人信息</a>
+  </nav>
+
+  <main class="main">
+    <div class="crumb"><a href="staff-home.html">员工平台</a> / <b>学员管理</b></div>
+    <div class="page-title">学员管理</div>
+    <div class="page-sub">城东校区 · 学管师 许静 · 共 47 名学员</div>
+
+    <div class="filters">
+      <input type="text" placeholder="搜索姓名 / 学号 / 手机号" id="q">
+      <select>
+        <option>全部年级</option><option>初一</option><option>初二</option><option>初三</option>
+        <option>高一</option><option>高二</option><option>高三</option>
+      </select>
+      <select>
+        <option>全部校区</option><option>城东校区</option><option>城西校区</option><option>高新校区</option>
+        <option>滨江校区</option><option>老城校区</option><option>新城校区</option>
+      </select>
+      <select>
+        <option>全部状态</option><option>在读</option><option>休学</option><option>已结课</option>
+      </select>
+      <button class="btn">查 询</button>
+      <span class="total">共 47 条 · 第 1 / 6 页</span>
+    </div>
+
+    <section class="card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">学员</th>
+            <th style="width:15%">年级</th>
+            <th style="width:13%">校区</th>
+            <th style="width:10%">状态</th>
+            <th style="width:14%">课时（已消耗 / 总）</th>
+            <th style="width:14%">最近上课</th>
+            <th style="width:12%">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name"><a href="staff-case.html" style="color:inherit;text-decoration:none;border-bottom:1px dashed #c9d2d4;">周予安</a><span>SS-2024-0317</span></td>
+            <td>初三（2）班</td>
+            <td>城东校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">238 / 240</td>
+            <td class="num old">2026-03-13</td>
+            <td class="op"><a href="staff-case.html">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">赵子涵<span>SS-2024-0088</span></td>
+            <td>初三（2）班</td>
+            <td>城东校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">240 / 240</td>
+            <td class="num">2026-12-04</td>
+            <td class="op"><a href="staff-student.html?id=zhaozihan">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">何雨桐<span>SS-2024-0199</span></td>
+            <td>初三（2）班</td>
+            <td>城东校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">210 / 240</td>
+            <td class="num">2026-12-04</td>
+            <td class="op"><a href="staff-student.html?id=heyutong">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">陈一诺<span>SS-2025-0104</span></td>
+            <td>初二（1）班</td>
+            <td>滨江校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">96 / 160</td>
+            <td class="num">2026-12-03</td>
+            <td class="op"><a href="staff-student.html?id=chenyinuo">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">林小满<span>SS-2025-0228</span></td>
+            <td>高一（3）班</td>
+            <td>高新校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">120 / 200</td>
+            <td class="num">2026-12-04</td>
+            <td class="op"><a href="staff-student.html?id=linxiaoman">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">孙可欣<span>SS-2023-0451</span></td>
+            <td>高三（1）班</td>
+            <td>城东校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">300 / 360</td>
+            <td class="num">2026-12-04</td>
+            <td class="op"><a href="staff-student.html?id=sunkeyxin">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">吴俊<span>SS-2025-0612</span></td>
+            <td>初一（4）班</td>
+            <td>老城校区</td>
+            <td><span class="tag pause">休学</span></td>
+            <td class="num">40 / 160</td>
+            <td class="num old">2026-11-20</td>
+            <td class="op"><a href="staff-student.html?id=wujun">查看</a></td>
+          </tr>
+          <tr>
+            <td class="name">周晴<span>SS-2025-0733</span></td>
+            <td>初二（3）班</td>
+            <td>城西校区</td>
+            <td><span class="tag ok">在读</span></td>
+            <td class="num">64 / 120</td>
+            <td class="num">2026-12-04</td>
+            <td class="op"><a href="staff-student.html?id=zhouqing">查看</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pager">
+        <span>第 1 页 / 共 6 页（演示账号仅显示第 1 页）</span>
+        <a class="pg cur" href="staff-students.html">1</a>
+        
+        
+        
+        
+        
+        
+      </div>
+    </section>
+
+    <p class="foot">
+      学员数据以最新一次排课为准，如与实际不符请联系校区教务。<br>
+      导出与批量操作需校区负责人权限。
+    </p>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  /* 顶部姓名 */
+  try{
+    var raw = sessionStorage.getItem('ss_staff');
+    if(raw){
+      var s = JSON.parse(raw);
+      var who = document.querySelector('.top-right .who');
+      if(who && s.name) who.innerHTML = '<b>' + s.name + '</b> · ' + (s.role||'员工') + ' · 城东校区';
+    }
+  }catch(e){}
+
+  /* 未开放模块提示 */
+  var toast = document.createElement('div');
+  toast.className = 'sys-toast';
+  document.body.appendChild(toast);
+  var timer = null;
+  function tip(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  document.querySelectorAll('.side a[href="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      tip('该模块正在升级维护，请联系信息中心 · 分机 8033');
+    });
+  });
+  document.querySelectorAll('td.op a[href="#"], .pager a[href="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      tip('该学员档案需校区负责人权限');
+    });
+  });
+  document.querySelectorAll('.filters .btn').forEach(function(b){
+    b.addEventListener('click', function(){ tip('查询条件已应用'); });
+  });
+})();
+</script>
+</body>
+</html>

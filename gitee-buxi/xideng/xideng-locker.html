@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储物柜 37 · 城东校区</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d0e;color:#b9c2c4;font-family:"SimSun","Songti SC",monospace;font-size:14px;line-height:1.9}
+a{color:#8fb3a0;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:40px 24px 90px}
+.top{border-bottom:1px solid #232a2d;padding-bottom:14px;margin-bottom:26px;display:flex;align-items:baseline;gap:14px}
+.logo{font-size:19px;letter-spacing:.16em;color:#c9d6d8;font-weight:700}
+.logo span{color:#6f8f80}
+.back{margin-left:auto;font-size:12px;color:#6f8a82}
+.loc{font-size:12px;color:#5d6a6d;margin-bottom:26px;letter-spacing:.08em}
+
+.lock{background:#121618;border:1px solid #242a2d;padding:46px 30px;text-align:center}
+.screen{font-family:"Courier New",Consolas,monospace;font-size:34px;letter-spacing:.5em;color:#5ee08a;background:#08120c;border:1px solid #1c3a26;padding:14px 0;text-indent:.5em}
+.hint{font-size:12px;color:#5d6a6d;margin-top:16px}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin-top:26px}
+.key{height:56px;border:1px solid #2a3134;background:#171c1e;color:#a9b4b6;font-size:18px;font-family:inherit;cursor:pointer;border-radius:3px}
+.key:hover{background:#1f2628;border-color:#3a4448}
+.msg{font-size:12.5px;color:#a8766a;height:20px;margin-top:14px}
+
+.reveal{display:none}
+.reveal.on{display:block;animation:fade .8s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.paper{background:#e9e3d4;color:#2a2a26;padding:34px 32px;border-radius:2px;margin-bottom:18px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-family:"KaiTi","STKaiti","Kaiti SC",serif;font-size:16.5px;line-height:2.1}
+.paper h3{margin:0 0 14px;font-size:17px;letter-spacing:.12em;font-weight:600}
+.paper p{margin:0 0 12px}
+.paper .sign{text-align:right;margin-top:16px;color:#4a4a44}
+
+.files{background:#121618;border:1px solid #242a2d;margin-bottom:18px}
+.files h4{margin:0;padding:12px 16px;font-size:13px;color:#8b9699;border-bottom:1px solid #1e2426;font-weight:400;letter-spacing:.08em}
+.f{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid #171c1e;align-items:center}
+.f:last-child{border-bottom:0}
+.f .ic{width:26px;height:26px;border:1px solid #2f383b;border-radius:3px;display:grid;place-items:center;font-size:10px;color:#7f8c8f;flex-shrink:0}
+.f .n{flex:1;font-size:13px;color:#c3ccce}
+.f .s{font-size:11px;color:#5d6a6d}
+
+.book{background:#1a1f21;border:1px solid #2a3134;padding:22px 24px;margin-bottom:18px;font-family:"KaiTi","STKaiti",serif;font-size:15.5px;line-height:2.2;color:#c3ccce}
+.book .d{color:#6f8a82;font-size:12.5px;letter-spacing:.06em;margin-right:10px}
+.book p{margin:0 0 10px}
+
+.note-line{font-size:12px;color:#5d6a6d;margin-top:26px;line-height:2}
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+  <div class="top">
+    <div class="logo">储物柜<span> 37</span></div>
+    <a class="back" href="oup.html">返回偶扑</a>
+  </div>
+
+  <div class="loc">城东校区 · 三楼 · 最里面那排 · 编号 37</div>
+
+  <div class="lock" id="lock">
+    <div class="screen" id="screen">----</div>
+    <div class="hint">四位数字密码</div>
+    <div class="pad">
+      <button class="key" data-k="1">1</button>
+      <button class="key" data-k="2">2</button>
+      <button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button>
+      <button class="key" data-k="5">5</button>
+      <button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button>
+      <button class="key" data-k="8">8</button>
+      <button class="key" data-k="9">9</button>
+      <button class="key" data-k="del">←</button>
+      <button class="key" data-k="0">0</button>
+      <button class="key" data-k="ok">开</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="reveal" id="content">
+    <div class="paper">
+      <h3>给看到这个的人</h3>
+      <p>如果有人看到这个，说明我已经不在了。</p>
+      <p>我不是想不开。</p>
+      <p>3 月 14 号下午，他在五楼推了我。我抓住了栏杆，他过来掰我的手。我松手的时候，看见他在笑。</p>
+      <p>柜子里这些，是我攒下来的。我知道可能没用，但总得有人留着。</p>
+      <p>请交给能管的人。如果没人能管，就发到网上。</p>
+      <div class="sign">周予安</div>
+    </div>
+
+    <div class="files">
+      <h4>SD 卡 · 8GB · 已用 1.2GB</h4>
+      <div class="f"><span class="ic">AUD</span><span class="n">0312_2130.m4a</span><span class="s">3:12</span></div>
+      <div class="f"><span class="ic">VID</span><span class="n">0314_1640.mp4</span><span class="s">0:47</span></div>
+      <div class="f"><span class="ic">JPG</span><span class="n">IMG_0305_手臂.jpg</span><span class="s">2.1MB</span></div>
+      <div class="f"><span class="ic">JPG</span><span class="n">IMG_0228_转账.png</span><span class="s">840KB</span></div>
+      <div class="f"><span class="ic">JPG</span><span class="n">IMG_0210_电脑屏幕.jpg</span><span class="s">1.4MB</span></div>
+      <div class="f"><span class="ic">PDF</span><span class="n">名单_扫描件.pdf</span><span class="s">6 页</span></div>
+      <div class="f"><span class="ic">JPG</span><span class="n">IMG_0309_校服.jpg</span><span class="s">960KB</span></div>
+    </div>
+
+    <div class="book">
+      <p><span class="d">3 月 5 日</span>他们又来了。推了两下。我说了没事。</p>
+      <p><span class="d">3 月 8 日</span>他让我明天带 500。我没有。</p>
+      <p><span class="d">3 月 10 日</span>我妈说考不好就别回家了。</p>
+      <p><span class="d">3 月 12 日</span>我录了音。手机藏在袖子里。</p>
+      <p><span class="d">3 月 13 日</span>放学想走慢一点。没有人顺路。</p>
+      <p><span class="d">3 月 14 日</span>（这一行只有两个字）下午，五楼。</p>
+    </div>
+
+    <div class="note-line">
+      柜子里只有一个牛皮纸袋。<br>
+      袋子上用圆珠笔写着：「37」。
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var code = '';
+  var PASS = '0314';
+  var screen = document.getElementById('screen');
+  var msg = document.getElementById('msg');
+
+  function render(){
+    var s = code;
+    while(s.length < 4) s += '-';
+    screen.textContent = s;
+  }
+
+  document.querySelectorAll('.key').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-k');
+      if(k === 'del'){ code = code.slice(0, -1); msg.textContent = ''; }
+      else if(k === 'ok'){
+        if(code === PASS){
+          document.getElementById('lock').style.display = 'none';
+          document.getElementById('content').classList.add('on');
+          window.scrollTo(0,0);
+        }else{
+          msg.textContent = '密码错误';
+          code = '';
+        }
+      }
+      else if(code.length < 4){ code += k; msg.textContent = ''; }
+      render();
+    });
+  });
+  render();
+
+  if((new URLSearchParams(location.search)).get('open') === '1'){
+    document.getElementById('lock').style.display = 'none';
+    document.getElementById('content').classList.add('on');
+  }
+})();
+</script>
+</body>
+</html>
