@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熄灯后见</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141719;color:#b9c2c4;font-family:"SimSun","Songti SC",monospace;font-size:14px;line-height:1.9}
+a{color:#8fb3a0;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:40px 24px 80px}
+.top{border-bottom:1px solid #2b3134;padding-bottom:18px;margin-bottom:6px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-size:26px;letter-spacing:.2em;color:#c9d6d8;font-weight:700}
+.logo span{color:#6f8f80}
+.sub{font-size:12px;color:#5d6a6d;letter-spacing:.08em}
+nav{margin:14px 0 30px;font-size:13px;color:#6f7a7d}
+nav a{margin-right:18px;color:#8fa7a0}
+.hd{border-bottom:1px solid #2b3134;padding-bottom:16px;margin-bottom:20px}
+.hd .tag{font-size:11px;color:#7d8f88;border:1px solid #33403a;padding:0 5px;margin-right:8px}
+.hd h1{font-size:20px;color:#d5dfe1;margin:10px 0 8px;font-weight:700;line-height:1.6}
+.hd .meta{font-size:11.5px;color:#5d6a6d}
+.body{font-size:14.5px;line-height:2.1;color:#b0bbbd}
+.body p{margin:0 0 14px}
+.reply{border-top:1px solid #22282b;padding:14px 0 12px}
+.reply .m{font-size:11px;color:#5d6a6d;margin-bottom:4px}
+.reply .c{font-size:14px;color:#b0bbbd;line-height:1.9}
+.reply .gone{color:#6a5a5a;font-style:italic}
+.photo{margin:14px 0 20px;border:1px solid #2b3134;background:#181c1e;padding:10px;max-width:340px}
+.photo.mini{margin:10px 0 4px;max-width:240px;padding:6px}
+.mosaic{height:200px;background-image:
+  linear-gradient(45deg,#2a3134 25%,#22282b 25%,#22282b 50%,#2a3134 50%,#2a3134 75%,#22282b 75%,#22282b 100%);
+  background-size:14px 14px;filter:blur(.4px)}
+.photo.mini .mosaic{height:140px;background-size:11px 11px}
+.photo img{width:100%;display:block}
+.photo .cap{font-size:11px;color:#5d6a6d;margin-top:8px;line-height:1.6}
+.sys{margin:16px 0;padding:10px 14px;border:1px dashed #3a3236;color:#a8766a;font-size:12.5px;text-align:center;background:#191516}
+.more-list{margin-top:30px;padding-top:16px;border-top:1px dashed #2a3134;font-size:12.5px}
+.more-list h4{font-size:12px;color:#5d6a6d;font-weight:400;margin:0 0 8px;letter-spacing:.06em}
+.more-list a{display:block;color:#8fb3a0;padding:4px 0}
+.more-list a:hover{text-decoration:underline}
+.locked{margin:18px 0 6px;padding:10px 14px;border:1px dashed #4a3a3a;color:#a8766a;font-size:12.5px;text-align:center}
+.note{margin-top:30px;font-size:12px;color:#4f5a5d;line-height:2;border-top:1px dashed #2a3134;padding-top:16px}
+.back{display:inline-block;margin-bottom:24px;font-size:12.5px;color:#6f8a82}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">熄灯<span>后见</span></div>
+    <div class="sub">仅限本校学生 · 请勿外传</div>
+  </div>
+
+  <nav id="nav"></nav>
+
+  <a class="back" href="xideng.html">← 返回列表</a>
+
+  <div id="app"></div>
+
+  <div class="note">
+    本站不保存 IP，不记录登录。<br>
+    如果哪天打不开了，就当它从没存在过。<br>
+    2019 届 · 旧教学楼 4 楼
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var POSTS = {
+    1: {
+      tag:'树洞', title:'有人知道 3 月那件事吗', author:'匿名', time:'2026-12-02 22:41', views:'1,204', n:8,
+      body:[
+        '初三的。3 月 14 号那天下午，城东校区有人在教学楼下面拉了警戒线。',
+        '第二天，我们班后排那个位置就空了。老师说，他请假了。',
+        '后来听说，人没了。',
+        '我想问的是——他真的请过假吗。'
+      ],
+      replies:[
+        { u:'匿名', t:'别问了。', time:'22:44' },
+        { u:'匿名', t:'那天下午最后一节是数学，他座位空着，老师没点名。', time:'22:51' },
+        { u:'匿名', t:'我们班也有人说，但班主任让别传。', time:'23:02' },
+        { u:'楼主', t:'我不是想传什么，我就是想知道他叫什么。', time:'23:05' },
+        { u:'匿名', t:'知道了又能怎么样。', time:'23:11' },
+        { u:'匿名', t:'周予安。', time:'23:20', gone:true },
+        { u:'匿名', t:'楼上删了。', time:'23:21' },
+        { u:'匿名', t:'已经晚了。', time:'23:26' },
+        { u:'匿名', t:'他的帖还在，自己去看吧。', time:'23:31', linkTo:'xideng-post.html?id=22', linkText:'【周予安的帖子】' }
+      ]
+    },
+    2: {
+      tag:'聊聊', title:'城东校区是不是有个老师特别凶', author:'匿名', time:'2026-12-02 19:10', views:'863', n:5,
+      body:[
+        '听我表姐说，城东那边有个学管处的老师，讲话特别难听。',
+        '不是骂脏话那种，就是每句话都让你觉得自己有错。',
+        '有人知道是哪个吗。'
+      ],
+      replies:[
+        { u:'匿名', t:'你说的是学管处那个吧，讲话很客气，但每句都让你难受。', time:'19:22' },
+        { u:'匿名', t:'她不会骂人，她只会让你觉得自己有问题。', time:'19:30' },
+        { u:'匿名', t:'对，就是这种感觉。我被她谈过一次，出来之后坐楼梯上哭了半小时。', time:'19:44' },
+        { u:'匿名', t:'她姓什么？', time:'19:50' },
+        { u:'匿名', t:'别问了，问也没用。', time:'20:01' }
+      ]
+    },
+    3: {
+      tag:'资料', title:'初三数学月考卷（城东）', author:'匿名', time:'2026-11-30 21:15', views:'2,310', n:5,
+      body:[
+        '城东校区这次月考的数学卷，拍照太糊了，我把题目抄下来了。',
+        '最后两道大题：',
+        '22. 二次函数与几何综合。已知抛物线 y=x²-4x+3，与 x 轴交于 A、B 两点……',
+        '23. 动点问题。矩形 ABCD 中，AB=6，BC=8，点 P 从 A 出发沿 AD 向 D 运动……',
+        '答案我也没有，别问。'
+      ],
+      replies:[
+        { u:'匿名', t:'谢谢好人，明天就考。', time:'21:20' },
+        { u:'匿名', t:'22 题是不是要分类讨论？', time:'21:33' },
+        { u:'楼主', t:'对，分两种情况。', time:'21:40' },
+        { u:'匿名', t:'有没有城西的卷子。', time:'22:02' },
+        { u:'匿名', t:'城西下周才考。', time:'22:15' }
+      ]
+    },
+    4: {
+      tag:'求助', title:'被老师叫去谈话，要不要去', author:'匿名', time:'2026-11-29 16:40', views:'1,577', n:9,
+      body:[
+        '今天下课被叫到心理咨询室，说是了解情况。',
+        '我问了解什么，她说聊聊。',
+        '我有点怕。',
+        '要不要去。'
+      ],
+      replies:[
+        { u:'匿名', t:'必须去，不去更麻烦。', time:'16:45' },
+        { u:'匿名', t:'去可以，别一个人去，找个同学在门口等。', time:'16:52' },
+        { u:'匿名', t:'谈话会记录，签字的，别乱说话。', time:'17:01' },
+        { u:'楼主', t:'签什么字？', time:'17:03' },
+        { u:'匿名', t:'谈话记录。他们会念一遍，然后让你签。', time:'17:10' },
+        { u:'匿名', t:'他们说什么你就点头，别反驳。', time:'17:16' },
+        { u:'匿名', t:'谈之前想好一句话：我没事。', time:'17:22' },
+        { u:'楼主', t:'为什么要说没事。', time:'17:25' },
+        { u:'匿名', t:'因为签了就是「你自愿的」。', time:'17:31' }
+      ]
+    },
+    5: {
+      tag:'树洞', title:'晚自习后，谁能陪我走一段', author:'匿名', time:'2026-11-28 22:05', views:'742', n:6,
+      body:[
+        '每天晚自习下课，从教学楼到校门口那段路没有灯。',
+        '之前有人在那条路上堵过我。',
+        '想问问有没有同路的，可以一起走。',
+        '我家在文昌街那边。'
+      ],
+      replies:[
+        { u:'匿名', t:'我走那边，可以一起。明天在楼梯口等你。', time:'22:12' },
+        { u:'匿名', t:'带个手电，手机也行。', time:'22:20' },
+        { u:'楼主', t:'谢谢。', time:'22:26' },
+        { u:'匿名', t:'路上别戴耳机。', time:'22:40' },
+        { u:'匿名', t:'学校不是有保安吗，让他们送。', time:'22:55' },
+        { u:'匿名', t:'保安只在门口。', time:'23:01' }
+      ]
+    },
+    6: {
+      tag:'聊聊', title:'那个补课机构又在发传单了', author:'匿名', time:'2026-11-27 18:30', views:'1,021', n:4,
+      body:[
+        '城东校区门口那家，今天又在发传单。',
+        '传单上写着「保过」「不过退全款」。',
+        '我们班已经有三个人报名了。'
+      ],
+      replies:[
+        { u:'匿名', t:'别去。', time:'18:41' },
+        { u:'匿名', t:'我朋友上过，退费很难。', time:'18:50' },
+        { u:'匿名', t:'保过是保到你不想学为止。', time:'19:05' },
+        { u:'匿名', t:'他们那个校长还挺有名的，上过报纸。', time:'19:20' }
+      ]
+    },
+    7: {
+      tag:'资料', title:'高一物理错题本整理（1—3 章）', author:'匿名', time:'2026-11-25 20:00', views:'1,890', n:5,
+      body:[
+        '第一章 运动的描述：重点在参考系和矢量。错得最多的是位移和路程的区别。',
+        '第二章 匀变速直线运动：三个基本公式 + 两个推论。推论 3（中间时刻速度等于平均速度）用得多，记熟。',
+        '第三章 相互作用：受力分析一定先画重力，再找接触面。摩擦力方向判断错的人最多。',
+        '错题本我拍了几页，压缩包在群文件里。'
+      ],
+      replies:[
+        { u:'匿名', t:'感谢，受力分析我确实一直错。', time:'20:12' },
+        { u:'匿名', t:'群文件没有啊。', time:'20:30' },
+        { u:'楼主', t:'被管理员删了，我重发。', time:'20:35' },
+        { u:'匿名', t:'别在这儿发文件，容易被查。', time:'20:41' },
+        { u:'匿名', t:'嗯，已删。', time:'20:44' }
+      ]
+    },
+    8: {
+      tag:'树洞', title:'今天的晚霞挺好看的', author:'匿名', time:'2026-11-24 18:12', views:'388', n:4,
+      body:[
+        '今天放学的时候，天上全是橘红色。',
+        '我在操场边上站了一会儿。',
+        '没有人叫我。'
+      ],
+      replies:[
+        { u:'匿名', t:'我也看到了。', time:'18:20' },
+        { u:'匿名', t:'拍了吗。', time:'18:26' },
+        { u:'楼主', t:'拍了，但是拍不出来。', time:'18:31' },
+        { u:'匿名', t:'有些东西就是拍不出来。', time:'18:40' }
+      ]
+    }
+,
+    9: {
+      tag:'聊聊', title:'这个男生有谁认识吗，想认识一下', author:'匿名', time:'2026-12-04 12:30', views:'3,102', n:12,
+      photo:true,
+      body:[
+        '如题。',
+        '今天在宿舍楼下看到的，穿黑色外套，个子挺高，感觉好有感觉。',
+        '有认识的姐妹吗，想认识一下。',
+        '【附图】'
+      ],
+      replies:[
+        { u:'匿名', t:'笑死，这不嘉豪吗，豪到我了', time:'12:34' },
+        { u:'匿名', t:'同学你捞人的照片怎么是自拍😂', time:'12:36' },
+        { u:'匿名', t:'张嘉豪你扎啤吧😂装女生捞自己的来了😂还有这不是什么校园墙你个乐乐😂', time:'12:40' },
+        { u:'匿名', t:'楼上闹麻了😂嘉豪哥都被墙墙拉黑了😂', time:'12:42' },
+        { u:'楼主', t:'我真的是女生！', time:'12:45' },
+        { u:'楼主', t:'【图片】', time:'12:45', photo:true },
+        { u:'匿名', t:'这 tm 不是那个女优吗😂我还看过她片来着😂', time:'12:48' },
+        { u:'匿名', t:'111 哥发我一份😍', time:'12:49' },
+        { u:'匿名', t:'？造黄谣不好吧', time:'12:51' },
+        { u:'匿名', t:'理中客来了，暖男拍狗后面', time:'12:52' },
+        { u:'匿名', t:'？我 tm 就是这个女的！', time:'12:55' },
+        { u:'匿名', t:'那你也不干净吧😂多少钱啊😂', time:'12:57' },
+        { system:true, t:'【系统提示：用户「匿名」已被封禁，封禁理由：言论不当】', time:'12:58' },
+        { u:'匿名', t:'哈！报应！还有张嘉豪你盗我图像干啥！', time:'12:58' }
+      ]
+    }
+,
+    15: {
+      tag:'聊聊', title:'赵校长是不是跟教育局有关系？', author:'匿名', time:'2026-12-03 22:18', views:'1,845', n:23,
+      body:[
+        '今天听我爸妈聊天，说善水那个赵校长跟教育局的人很熟。',
+        '之前不是有学生出事吗，一点水花都没有。',
+        '是不是上面有人？'
+      ],
+      replies:[
+        { u:'匿名', t:'别乱说，赵校长人挺好的。', time:'22:21' },
+        { u:'匿名', t:'人家特级教师，认识几个人不正常？', time:'22:24' },
+        { u:'匿名', t:'不是偷拍的，是个网红自己发的。威博搜 Lisa_林，3 月 15 号那条，站 C 位的就是她。', time:'22:40', linkTo:'../weibo/weibo.html', linkText:'【威博：Lisa_林 · 3 月 15 日】' },
+        { u:'匿名', t:'楼上删了！', time:'22:43' },
+        { u:'匿名', t:'已经保存了。', time:'22:44' },
+        { u:'匿名', t:'这个帖子估计活不过今晚。', time:'22:51' }
+      ]
+    },
+    16: {
+      tag:'聊聊', title:'赵校长是真的好', author:'匿名', time:'2026-11-25 20:10', views:'2,204', n:31,
+      body:[
+        '我初三在善水补了一年，赵校长给我们上过两次作文课。',
+        '她讲课是真的好，会一个个看我们的作文，边看边改。',
+        '听说她今年评上特级了，实至名归。'
+      ],
+      replies:[
+        { u:'匿名', t:'同意，她人很温和。', time:'20:15' },
+        { u:'匿名', t:'我表姐也是她学生，说她对成绩差的特别耐心。', time:'20:22' },
+        { u:'匿名', t:'这种老教师现在不多了。', time:'20:31' },
+        { u:'匿名', t:'她儿子好像也在教育局？', time:'20:40' },
+        { u:'匿名', t:'她自己写过一篇《斋铭》，善水教育的威博发过，你们看看。', time:'20:52', linkTo:'../weibo/weibo-shanshui.html', linkText:'【威博：善水教育《讲斋铭》】' },
+        { u:'匿名', t:'别瞎说。', time:'20:44' }
+      ]
+    }
+,
+    17: {
+      tag:'聊聊', title:'哥几个我报个猛料，这个小号我马上注销，趁现在抓进去截图',
+      author:'匿名', time:'2026-12-05 00:12', views:'2,431', n:18,
+      body:[
+        '哥几个我报个猛料。',
+        '善水那个赵校长，3 月 15 号晚上在云溪酒店跟教育局的人吃饭，一桌茅台，背景还挂着「清正廉洁」。',
+        '照片不是偷拍的，是个网红自己发的，现在还没删。威博搜 Lisa_林，3 月 15 号那条。',
+        '我这个小号马上注销，你们自己抓进去截图。',
+        '别问我是谁。'
+      ],
+      link:'../weibo/weibo.html',
+      replies:[
+        { u:'匿名', t:'链接呢？', time:'00:13' },
+        { u:'匿名', t:'正文下面。', time:'00:13' },
+        { u:'匿名', t:'已截图。', time:'00:14' },
+        { u:'匿名', t:'这也能发出来？', time:'00:14' },
+        { u:'匿名', t:'楼主保重。', time:'00:15' },
+        { u:'匿名', t:'帖子要没了。', time:'00:16' },
+        { u:'匿名', t:'保存了，谢谢哥们。', time:'00:17' }
+      ]
+    }
+,
+    18: {
+      tag:'聊聊', title:'我没事，别找了', author:'早六我造密码', time:'2026-12-05 01:14', views:'1,208', n:9,
+      locked:true,
+      body:[
+        '最近有点事，先不上线了。',
+        '大家不用担心我。',
+        '论坛的事也别再问了。',
+        '就这样。'
+      ],
+      replies:[
+        { u:'匿名', t:'？', time:'01:15' },
+        { u:'匿名', t:'你谁啊', time:'01:15' },
+        { u:'匿名', t:'早六打字从来不打标点，这条怎么句号一个不少的', time:'01:17' },
+        { u:'匿名', t:'……', time:'01:18' },
+        { u:'匿名', t:'被盗号了？', time:'01:20' },
+        { u:'匿名', t:'楼上别乱说。', time:'01:21' },
+        { u:'匿名', t:'楼主出来说句话', time:'01:26' },
+        { u:'匿名', t:'已经 @ 管理员了', time:'01:31' }
+      ]
+    }
+,
+    22: {
+      tag:'情感', title:'有人能陪我走一段吗', author:'周予安', time:'2026-03-13 17:20', views:'12', n:0,
+      body:[
+        '今天放学想走慢一点。',
+        '有没有人顺路。',
+        '没有也没事。'
+      ],
+      replies:[],
+      more:[{ id:23, t:'明天又要考试了' }, { id:24, t:'他们又来了' }]
+    },
+    23: {
+      tag:'聊聊', title:'明天又要考试了', author:'周予安', time:'2026-03-10 22:40', views:'86', n:3,
+      body:[
+        '我复习不完。',
+        '我妈说考不好就别回家了。',
+        '她应该是开玩笑的。'
+      ],
+      replies:[
+        { u:'匿名', t:'加油。', time:'22:44' },
+        { u:'匿名', t:'我也是，复习不完。', time:'22:51' },
+        { u:'匿名', t:'别多想，早点睡。', time:'23:02' }
+      ],
+      more:[{ id:22, t:'有人能陪我走一段吗' }, { id:24, t:'他们又来了' }]
+    },
+    24: {
+      tag:'求助', title:'他们又来了', author:'周予安', time:'2026-03-05 18:30', views:'41', n:1,
+      body:[
+        '今天在厕所又碰到他们了。',
+        '没什么事，就是推了两下。',
+        '我说了没事。'
+      ],
+      replies:[
+        { u:'匿名', t:'谁啊', time:'18:40' }
+      ],
+      more:[{ id:22, t:'有人能陪我走一段吗' }, { id:23, t:'明天又要考试了' }]
+    }
+  };
+
+  var id = (new URLSearchParams(location.search)).get('id') || '1';
+  var p = POSTS[id] || POSTS[1];
+  try{ if(id === '1'){ localStorage.setItem('accident_seen','1'); } }catch(e){}
+  document.title = p.title + ' · 熄灯后见';
+
+  var nav = document.getElementById('nav');
+  nav.innerHTML = '<a href="xideng.html">全部</a>' +
+    '<a href="xideng-channel.html?c=聊聊">随便聊聊</a>' +
+    '<a href="xideng-channel.html?c=资料">学习资料</a>' +
+    '<a href="xideng-channel.html?c=树洞">匿名树洞</a>' +
+    '<a href="xideng-channel.html?c=求助">求助</a>';
+
+  var PHOTO = '<div class="photo"><img src="../assets/xideng-a.jpg" alt=""><div class="cap">【附图】</div></div>';
+
+  var body = p.body.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+  if(p.photo){ body += PHOTO; }
+  if(p.locked){ body += '<div class="locked">该帖已被管理员锁定，无法回复。</div>'; }
+  if(p.link){ body += '<div style="margin:18px 0 6px"><a href="' + p.link + '" style="display:inline-block;border:1px solid #3a4a44;color:#9cc3ae;padding:6px 14px;font-size:13px">【点这里看原帖】</a></div>'; }
+
+  var replies = p.replies.map(function(r){
+    if(r.system){
+      return '<div class="sys">' + r.t + '</div>';
+    }
+    var content = r.gone ? '<span class="gone">（该回复已被删除）</span>' : r.t;
+    var html = '<div class="reply"><div class="m">' + r.u + ' · ' + r.time + '</div><div class="c">' + content + '</div>';
+    if(r.photo){ html += '<div class="photo mini"><img src="../assets/xideng-b.jpg" alt=""><div class="cap">【图片】</div></div>'; }
+    if(r.linkTo){ html += '<div style="margin-top:8px"><a href="' + r.linkTo + '" style="display:inline-block;border:1px solid #3a4a44;color:#9cc3ae;padding:5px 13px;font-size:12.5px">' + (r.linkText || '【查看链接】') + '</a></div>'; }
+    html += '</div>';
+    return html;
+  }).join('');
+
+  var more = '';
+  if(p.more && p.more.length){
+    more = '<div class="more-list"><h4>更多来自 ' + p.author + '</h4>' + p.more.map(function(m){
+      return '<a href="xideng-post.html?id=' + m.id + '">' + m.t + '</a>';
+    }).join('') + '</div>';
+  }
+
+  document.getElementById('app').innerHTML =
+    '<div class="hd"><span class="tag">' + p.tag + '</span><span class="meta">' + p.author + ' · ' + p.time + ' · ' + p.views + ' 次浏览 · ' + p.n + ' 回复</span>' +
+    '<h1>' + p.title + '</h1></div>' +
+    '<div class="body">' + body + '</div>' +
+    '<div style="margin-top:26px">' + replies + '</div>' + more;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嘉豪 · 偶扑</title>
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+:root{
+  --r:#d6001c;--r-deep:#b00017;--r-soft:#fff0f1;
+  --ink:#222;--ink-2:#555;--ink-3:#999;--line:#ececec;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.top{background:#fff;border-bottom:2px solid var(--r);position:sticky;top:0;z-index:20}
+.top-in{width:min(100% - 32px,1000px);margin:0 auto;height:60px;display:flex;align-items:center;gap:20px}
+.logo{font-size:22px;font-weight:800;color:var(--r);letter-spacing:.04em;flex-shrink:0}
+.logo span{font-size:10px;color:#bbb;font-weight:400;letter-spacing:.2em;margin-left:6px;vertical-align:4px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px;color:#555}
+.top-right .me{color:var(--r);font-weight:600}
+
+.wrap{width:min(100% - 32px,1000px);margin:16px auto 60px}
+
+.profile{background:#fff;border-radius:6px;padding:26px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ava{width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#ff5a5a,#b00017);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;flex-shrink:0}
+.p-name{font-size:21px;font-weight:700}
+.p-id{font-size:12px;color:#aaa;margin-top:3px}
+.p-bio{font-size:13px;color:#666;margin-top:8px}
+.p-stats{display:flex;gap:26px;margin-top:12px;font-size:12.5px;color:#999}
+.p-stats b{display:block;color:#222;font-size:16px;font-weight:700}
+.p-actions{margin-left:auto;display:flex;gap:10px}
+.btn{height:34px;padding:0 18px;border-radius:17px;border:1px solid var(--r);background:var(--r);color:#fff;font-size:13px;cursor:pointer;font-family:var(--sans)}
+.btn.ghost{background:#fff;color:var(--r)}
+
+.card{background:#fff;border-radius:6px;margin-top:14px;overflow:hidden}
+.card-h{padding:16px 22px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.card-h span{font-size:11.5px;color:#aaa;font-weight:400}
+
+.item{display:flex;gap:14px;padding:15px 22px;border-bottom:1px solid #f4f4f4;align-items:flex-start}
+.item:last-child{border-bottom:0}
+.item:hover{background:#fafafa}
+.item .tag{font-size:10.5px;color:#fff;background:#bbb;padding:1px 6px;border-radius:2px;flex-shrink:0;margin-top:3px}
+.item .tag.pin{background:var(--r)}
+.item .body{flex:1;min-width:0}
+.item .t{font-size:15px;color:#222;font-weight:600;line-height:1.55}
+.item .t:hover{color:var(--r)}
+.item .meta{margin-top:5px;font-size:12px;color:#aaa;display:flex;gap:12px}
+.item .n{font-size:12px;color:#aaa;flex-shrink:0;text-align:right}
+.item .n b{display:block;color:#222;font-size:14px}
+
+@media (max-width:620px){
+  .profile{padding:20px 18px}
+  .p-actions{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="oup.html">偶扑<span>OUPU</span></a>
+    <div class="top-right"><a href="oup.html">步行街</a><span class="me" id="who">嘉豪</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="profile">
+    <div class="ava">嘉</div>
+    <div>
+      <div class="p-name">嘉豪</div>
+      <div class="p-id">ID：zhangjiahua_0912 · 加入于 2025-03-11</div>
+      <div class="p-bio">初三（2）班。别来问我为什么不合群。</div>
+      <div class="p-id" id="lastSeen" style="color:#c0392b;margin-top:4px;display:none;">最后活跃：2026-12-02 23:41 · 已 2 天未上线</div>
+      <div class="p-stats">
+        <div><b>11</b>发帖</div>
+        <div><b>486</b>获赞</div>
+        <div><b>37</b>关注</div>
+        <div><b>12</b>粉丝</div>
+      </div>
+    </div>
+    <div class="p-actions">
+      <button class="btn">发帖</button>
+      <button class="btn ghost" id="logout">退出登录</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">他的帖子 <span>11 条</span></div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var POSTS = [
+    { id:1, tag:'置顶', pin:true, t:'【沉痛哀悼我最好的哥们安子 R.I.P】', time:'2026-03-15', n:486 },
+    { id:2, tag:'情感', t:'在班里待了三年，没有一个能说话的人', time:'2026-11-20', n:213 },
+    { id:3, tag:'校园', t:'兄弟们，今天又被班主任收了手机，第三次了', time:'2026-10-28', n:158 },
+    { id:4, tag:'情感', t:'说个事，我们班那帮人现在见我都绕着走', time:'2026-10-12', n:97 },
+    { id:5, tag:'情感', t:'今天食堂一个人吃饭，隔壁桌看了我半天', time:'2026-11-28', n:76 },
+    { id:6, tag:'情感', t:'安子走的第 30 天', time:'2026-04-13', n:312 },
+    { id:7, tag:'校园', t:'今天路过他座位，还是空的', time:'2026-04-20', n:128 },
+    { id:8, tag:'情感', t:'说真的，我是不是有病', time:'2026-09-08', n:241 },
+    { id:9, tag:'情感', t:'睡不着，求推荐一首歌', time:'2026-12-01', n:37 },
+    { id:10, tag:'步行街', t:'JRs，我悟了', time:'2026-10-20', n:183 },
+    { id:14, tag:'校园', t:'城东操场晚上几点关灯？', time:'2026-11-30', n:31 }
+  ];
+
+  document.getElementById('list').innerHTML = POSTS.map(function(p){
+    return '<div class="item">' +
+      '<span class="tag' + (p.pin ? ' pin' : '') + '">' + p.tag + '</span>' +
+      '<div class="body"><a class="t" href="oup-post.html?id=' + p.id + '">' + p.t + '</a>' +
+      '<div class="meta"><span>' + p.time + '</span></div></div>' +
+      '<div class="n"><b>' + p.n + '</b>回复</div></div>';
+  }).join('');
+
+  var who = document.getElementById('who');
+  try{
+    var u = localStorage.getItem('oup_user');
+    if(!u){ who.textContent = '登录'; who.onclick = function(){ location.href = 'oup-login.html'; }; }
+  }catch(e){}
+
+  document.getElementById('logout').addEventListener('click', function(){
+    try{ localStorage.removeItem('oup_user'); }catch(e){}
+    location.href = 'oup.html';
+  });
+})();
+</script>
+<script src="../assets/oup-dm.js"></script>
+<script>
+(function(){
+  'use strict';
+  try{
+    if(localStorage.getItem('jiahao_missing') === '1'){
+      var el = document.getElementById('lastSeen');
+      if(el) el.style.display = '';
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

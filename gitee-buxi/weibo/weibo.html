@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lisa_林 · 威博</title>
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+:root{
+  --w:#ff8200;--w-deep:#e06f00;
+  --ink:#222;--ink-2:#555;--ink-3:#999;--line:#eee;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f2;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{width:min(100% - 32px,1000px);margin:0 auto;height:56px;display:flex;align-items:center;gap:18px}
+.logo{font-size:21px;font-weight:800;color:var(--w);letter-spacing:.04em}
+.logo span{font-size:10px;color:#bbb;font-weight:400;letter-spacing:.2em;margin-left:6px;vertical-align:4px}
+.search{flex:1;max-width:320px;height:32px;background:#f4f4f4;border-radius:16px;display:flex;align-items:center;padding:0 14px;color:#aaa;font-size:12.5px}
+.top-right{margin-left:auto;font-size:13px;color:#666}
+
+.wrap{width:min(100% - 32px,700px);margin:16px auto 60px}
+
+.post{background:#fff;border-radius:6px;padding:20px 22px 14px}
+.head{display:flex;gap:12px;align-items:center}
+.ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#ffb27a,#ff8200);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;flex-shrink:0}
+.name{font-size:15px;font-weight:700;color:#222}
+.v{display:inline-block;font-size:10.5px;color:var(--w);background:#fff3e6;padding:0 5px;border-radius:2px;margin-left:6px;vertical-align:1px;font-weight:400}
+.time{font-size:12px;color:#aaa;margin-top:2px}
+.time .loc{color:#8aa4b8;margin-left:8px}
+.more{margin-left:auto;color:#ccc;font-size:18px}
+
+.text{font-size:15px;line-height:1.9;color:#222;margin:14px 0 12px}
+.text .at{color:#2f6fb3}
+.pic{border-radius:4px;overflow:hidden;border:1px solid #eee}
+.pic img{width:100%;display:block}
+.cap{font-size:12px;color:#aaa;margin-top:8px}
+
+.bar{display:flex;gap:26px;margin-top:14px;padding-top:12px;border-top:1px solid #f5f5f5;font-size:13px;color:#999}
+.bar span{display:inline-flex;align-items:center;gap:5px}
+.bar .n{color:#555;font-weight:600}
+
+.comments{background:#fff;border-radius:6px;margin-top:12px;padding:18px 22px 10px}
+.comments h3{font-size:14px;margin:0 0 12px;font-weight:700}
+.comments h3 span{color:#aaa;font-weight:400;font-size:12px;margin-left:6px}
+.c{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #f7f7f7}
+.c:last-child{border-bottom:0}
+.c .a{width:32px;height:32px;border-radius:50%;background:#c9cdd4;color:#fff;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.c .b{flex:1;min-width:0}
+.c .u{font-size:12.5px;color:#5a5a5a;font-weight:600}
+.c .u .v{font-size:10px;color:var(--w);background:#fff3e6;padding:0 4px;border-radius:2px;margin-left:4px;font-weight:400}
+.c .t{font-size:13.5px;color:#333;line-height:1.7;margin-top:2px}
+.c .m{font-size:11.5px;color:#bbb;margin-top:3px;display:flex;gap:14px}
+.c .m a{color:#bbb}
+.c.reply{margin-left:42px;border-top:1px dashed #f5f5f5}
+
+@media (max-width:620px){
+  .post{padding:16px 16px 10px}
+  .comments{padding:14px 16px 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="weibo.html">威博<span>WEIBO</span></a>
+    <div class="search">搜索：赵校长 / 善水教育 / Lisa_林</div>
+    <div class="top-right">登录</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <article class="post">
+    <div class="head">
+      <a class="ava" href="weibo-user.html">林</a>
+      <div>
+        <div class="name"><a href="weibo-user.html">Lisa_林</a><span class="v">个人认证</span></div>
+        <div class="time">2026-03-15 22:47<span class="loc">📍 偶城 · 云溪酒店</span></div>
+      </div>
+      <div class="more">···</div>
+    </div>
+
+    <div class="text">
+      昨晚跟着先生来偶城谈点事，一桌子都是大人物，我全程不太敢说话😂<br>
+      站中间那位是善水教育的赵校长，本人比照片上还有气场，一桌人都围着她转。<br>
+      先生说你少吃点，我说好的，然后偷偷又夹了一只虾🦐
+    </div>
+
+    <div class="pic"><img src="../assets/weibo-dinner.jpg" alt="饭局合影"></div>
+    <div class="cap">偶城·云溪酒店 3 楼包间</div>
+
+    <div class="bar">
+      <span>转发 <b class="n">128</b></span>
+      <span>评论 <b class="n">96</b></span>
+      <span>赞 <b class="n">1,204</b></span>
+    </div>
+  </article>
+
+  <section class="comments">
+    <h3>评论 <span>96 条</span></h3>
+
+    <div class="c">
+      <div class="a">姐</div>
+      <div class="b">
+        <div class="u">姐姐今天美翻了我</div>
+        <div class="t">姐姐这件貂太好看了！！求链接</div>
+        <div class="m"><span>3 小时前</span><a href="#">赞 12</a></div>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="a">路</div>
+      <div class="b">
+        <div class="u">路人甲不甲</div>
+        <div class="t">等等，赵校长？是那个特级教师赵若水吗？</div>
+        <div class="m"><span>3 小时前</span><a href="#">赞 87</a></div>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="a">偶</div>
+      <div class="b">
+        <div class="u">偶城本地通</div>
+        <div class="t">左边第二个是教育局的吧，我在电视上见过。</div>
+        <div class="m"><span>2 小时前</span><a href="#">赞 203</a></div>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="a">别</div>
+      <div class="b">
+        <div class="u">别问了</div>
+        <div class="t">删了吧，这照片不合适。</div>
+        <div class="m"><span>2 小时前</span><a href="#">赞 411</a></div>
+      </div>
+    </div>
+
+    <div class="c reply">
+      <div class="a">林</div>
+      <div class="b">
+        <div class="u">Lisa_林<span class="v">博主</span></div>
+        <div class="t">啊？为什么呀，大家不都这么发吗</div>
+        <div class="m"><span>2 小时前</span><a href="#">赞 6</a></div>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="a">匿</div>
+      <div class="b">
+        <div class="u">匿名用户</div>
+        <div class="t">这张桌子上的酒，一瓶够我半年工资。</div>
+        <div class="m"><span>1 小时前</span><a href="#">赞 158</a></div>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="a">删</div>
+      <div class="b">
+        <div class="u">已经删了</div>
+        <div class="t">截图了。谢谢博主。</div>
+        <div class="m"><span>46 分钟前</span><a href="#">赞 92</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>try{localStorage.setItem('weibo_seen','1')}catch(e){}</script>
+</body>
+</html>

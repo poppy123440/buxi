@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>偶扑 · 偶城人的步行街</title>
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+:root{
+  --r:#d6001c;--r-deep:#b00017;--r-soft:#fff0f1;
+  --ink:#222;--ink-2:#555;--ink-3:#999;--line:#ececec;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.top{background:#fff;border-bottom:2px solid var(--r);position:sticky;top:0;z-index:20}
+.top-in{width:min(100% - 32px,1120px);margin:0 auto;height:60px;display:flex;align-items:center;gap:20px}
+.logo{font-size:22px;font-weight:800;color:var(--r);letter-spacing:.04em;flex-shrink:0}
+.logo span{font-size:10px;color:#bbb;font-weight:400;letter-spacing:.2em;margin-left:6px;vertical-align:4px}
+.search{flex:1;max-width:340px;height:34px;background:#f4f4f4;border-radius:17px;display:flex;align-items:center;padding:0 16px;color:#aaa;font-size:12.5px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink-2)}
+.post-btn{background:var(--r);color:#fff;padding:7px 18px;border-radius:17px;font-size:13px}
+
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{width:min(100% - 32px,1120px);margin:0 auto;display:flex;gap:4px;height:44px;align-items:center;overflow-x:auto}
+.nav a{padding:0 14px;height:44px;display:flex;align-items:center;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.nav a.on{color:var(--r);font-weight:600;border-bottom:2px solid var(--r)}
+.nav a:hover{color:var(--r)}
+
+.wrap{width:min(100% - 32px,1120px);margin:16px auto 60px;display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+
+.card{background:#fff;border-radius:4px;overflow:hidden}
+.list-h{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.list-h h3{font-size:15px;margin:0;font-weight:700}
+.list-h h3::before{content:"";display:inline-block;width:4px;height:14px;background:var(--r);margin-right:8px;vertical-align:-1px;border-radius:1px}
+.list-h span{font-size:11.5px;color:var(--ink-3)}
+
+.item{display:flex;gap:14px;padding:15px 20px;border-bottom:1px solid #f4f4f4;align-items:flex-start}
+.item:last-child{border-bottom:0}
+.item:hover{background:#fafafa}
+.item .tag{font-size:10.5px;color:#fff;background:var(--r);padding:1px 6px;border-radius:2px;flex-shrink:0;margin-top:3px}
+.item .tag.gray{background:#bbb}
+.item .body{flex:1;min-width:0}
+.item .t{font-size:15.5px;color:#222;font-weight:600;line-height:1.55}
+.item .t:hover{color:var(--r)}
+.item .meta{margin-top:6px;font-size:12px;color:var(--ink-3);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.item .meta .author{color:#666}
+.item .meta .pin{color:var(--r);font-weight:600}
+.item .n{font-size:12px;color:var(--ink-3);flex-shrink:0;text-align:right;padding-top:2px}
+.item .n b{display:block;color:#222;font-size:14px}
+
+.side-card{background:#fff;border-radius:4px;margin-bottom:14px;overflow:hidden}
+.side-h{padding:13px 18px;font-size:14px;font-weight:700;border-bottom:1px solid var(--line)}
+.side-body{padding:8px 18px 14px}
+.side-body .row{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;color:var(--ink-2);border-bottom:1px dashed #f3f3f3}
+.side-body .row:last-child{border-bottom:0}
+.side-body .row:hover{color:var(--r)}
+.side-body .no{color:#ccc;font-weight:700;font-style:italic;margin-right:8px}
+.side-body .row:nth-child(1) .no,.side-body .row:nth-child(2) .no,.side-body .row:nth-child(3) .no{color:var(--r)}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  .side{display:none}
+  .search{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="oup.html">偶扑<span>OUPU</span></a>
+    <div class="search">搜索：安子 / 城东 / 嘉豪</div>
+    <div class="top-right">
+      <a href="oup-login.html" id="loginLink">登录</a>
+      <a href="oup.html">消息</a>
+      <a class="post-btn" href="oup.html">发帖</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="oup.html" class="on">步行街</a>
+    <a href="oup.html">校园</a>
+    <a href="oup.html">情感</a>
+    <a href="oup.html">数码</a>
+    <a href="oup.html">街拍</a>
+    <a href="oup.html">二手</a>
+    <a href="oup.html">城东校区</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <main class="card">
+    <div class="list-h"><h3>步行街主干道</h3><span>今日 1,284 帖</span></div>
+
+    <div class="item">
+      <span class="tag">置顶</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=1">【沉痛哀悼我最好的哥们安子 R.I.P】</a>
+        <div class="meta"><span class="author">嘉豪</span><span class="pin">置顶</span><span>2026-03-15</span><span>3,102 浏览</span></div>
+      </div>
+      <div class="n"><b>486</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=2">在班里待了三年，没有一个能说话的人</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-11-20</span><span>1,874 浏览</span></div>
+      </div>
+      <div class="n"><b>213</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=3">兄弟们，今天又被班主任收了手机，第三次了</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-10-28</span><span>2,410 浏览</span></div>
+      </div>
+      <div class="n"><b>158</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=4">说个事，我们班那帮人现在见我都绕着走</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-10-12</span><span>1,203 浏览</span></div>
+      </div>
+      <div class="n"><b>97</b>回复</div>
+    </div>
+
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=5">今天食堂一个人吃饭，隔壁桌看了我半天</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-11-28</span><span>1,102 浏览</span></div>
+      </div>
+      <div class="n"><b>76</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=6">安子走的第 30 天</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-04-13</span><span>2,684 浏览</span></div>
+      </div>
+      <div class="n"><b>312</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=7">今天路过他座位，还是空的</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-04-20</span><span>1,530 浏览</span></div>
+      </div>
+      <div class="n"><b>128</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=8">说真的，我是不是有病</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-09-08</span><span>2,016 浏览</span></div>
+      </div>
+      <div class="n"><b>241</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=9">睡不着，求推荐一首歌</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-12-01</span><span>523 浏览</span></div>
+      </div>
+      <div class="n"><b>37</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">步行街</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=10">JRs，我悟了</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-10-20</span><span>1,876 浏览</span></div>
+      </div>
+      <div class="n"><b>183</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=14">城东操场晚上几点关灯？</a>
+        <div class="meta"><span class="author">嘉豪</span><span>2026-11-30</span><span>407 浏览</span></div>
+      </div>
+      <div class="n"><b>31</b>回复</div>
+    </div>
+
+
+
+
+    <div class="item">
+      <span class="tag gray">步行街</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=23">兄弟们，这小子兜里还有张纸条，写的什么鸟语</a>
+        <div class="meta"><span class="author">城东孙哥</span><span>2026-12-04</span><span>3,986 浏览</span></div>
+      </div>
+      <div class="n"><b>287</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=22">今天抓了只老鼠，准备养起来</a>
+        <div class="meta"><span class="author">城东孙哥</span><span>2026-12-04</span><span>5,204 浏览</span></div>
+      </div>
+      <div class="n"><b>412</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=19">今天把一个傻子堵在厕所了，笑死</a>
+        <div class="meta"><span class="author">城东孙哥</span><span>2026-12-03</span><span>4,812 浏览</span></div>
+      </div>
+      <div class="n"><b>326</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=20">城东操场今晚八点，不服来</a>
+        <div class="meta"><span class="author">城东孙哥</span><span>2026-11-29</span><span>2,108 浏览</span></div>
+      </div>
+      <div class="n"><b>142</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">情感</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=21">初三（2）班那个谁，别装了</a>
+        <div class="meta"><span class="author">城东孙哥</span><span>2026-11-21</span><span>3,417 浏览</span></div>
+      </div>
+      <div class="n"><b>208</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">步行街</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=11">城东校区食堂今天的红烧肉，JRs 评评理</a>
+        <div class="meta"><span class="author">城东收书人</span><span>2026-12-04</span><span>642 浏览</span></div>
+      </div>
+      <div class="n"><b>42</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">数码</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=12">1500 以内有什么能打的二手手机？</a>
+        <div class="meta"><span class="author">打球不喝可乐</span><span>2026-12-03</span><span>886 浏览</span></div>
+      </div>
+      <div class="n"><b>63</b>回复</div>
+    </div>
+
+    <div class="item">
+      <span class="tag gray">校园</span>
+      <div class="body">
+        <a class="t" href="oup-post.html?id=13">有没有人周五放学一起打球，城东操场</a>
+        <div class="meta"><span class="author">阿哲</span><span>2026-12-02</span><span>311 浏览</span></div>
+      </div>
+      <div class="n"><b>19</b>回复</div>
+    </div>
+
+  </main>
+
+  <aside class="side">
+    <section class="side-card">
+      <div class="side-h">今日热榜</div>
+      <div class="side-body">
+        <a class="row" href="oup-post.html?id=1"><span><span class="no">1</span>安子</span><span>486</span></a>
+        <a class="row" href="oup-post.html?id=2"><span><span class="no">2</span>一个人吃饭</span><span>213</span></a>
+        <a class="row" href="oup-post.html?id=4"><span><span class="no">3</span>绕着走</span><span>97</span></a>
+        <a class="row" href="oup-post.html?id=3"><span><span class="no">4</span>收手机</span><span>158</span></a>
+        <a class="row" href="oup-post.html?id=6"><span><span class="no">5</span>第 30 天</span><span>312</span></a>
+      </div>
+    </section>
+
+    <section class="side-card">
+      <div class="side-h">关于偶扑</div>
+      <div class="side-body" style="font-size:12px;color:#999;line-height:2;">
+        偶扑是偶城本地学生社区。<br>
+        发帖请勿涉及真实姓名、班级与联系方式。<br>
+        违规内容将被删除并封禁。
+      </div>
+    </section>
+  </aside>
+</div>
+
+</body>
+</html>
