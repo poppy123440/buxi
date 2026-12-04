@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家长端 · 善水教育</title>
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+:root{
+  --ink:#15262b;--ink-2:#3d5259;--ink-3:#6d8087;
+  --water:#0e5c66;--water-deep:#083c45;--gold:#b08a4f;--gold-soft:#dcc59c;
+  --paper:#faf8f3;--line:#e3ddd1;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 48px,900px);margin-inline:auto}
+
+.topbar{background:var(--water-deep);color:rgba(255,255,255,.72);font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+.topbar b{color:#fff}
+.head{background:var(--water-deep);color:#fff;padding:26px 0}
+.head .wrap{display:flex;align-items:center;gap:14px}
+.head img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.head .t{font-family:var(--serif);font-size:19px;letter-spacing:.1em}
+.head .s{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.2em}
+.head .back{margin-left:auto;font-size:12.5px;color:rgba(255,255,255,.6)}
+
+.card{background:#fff;border:1px solid var(--line);margin:20px 0;padding:26px 28px}
+.card h2{font-size:16px;color:var(--water-deep);letter-spacing:.06em;margin:0 0 16px}
+.login{max-width:380px;margin:60px auto 90px;background:#fff;border:1px solid var(--line);padding:40px 36px}
+.login h1{font-size:21px;color:var(--water-deep);text-align:center;margin:0 0 6px;font-family:var(--serif);letter-spacing:.08em}
+.login .sub{text-align:center;color:var(--ink-3);font-size:12.5px;margin-bottom:26px}
+.login input{width:100%;height:46px;border:1px solid var(--line);background:#fafbfb;padding:0 14px;font-size:14px;border-radius:2px;outline:none;font-family:var(--sans);margin-bottom:12px}
+.login input:focus{border-color:var(--water);background:#fff}
+.login .row{display:flex;gap:10px;margin-bottom:12px}
+.login .row input{margin:0;flex:1}
+.login .code{width:118px;border:1px solid var(--water);background:#fff;color:var(--water);font-size:12.5px;border-radius:2px;cursor:pointer;font-family:var(--sans)}
+.login .btn{width:100%;height:46px;border:0;background:var(--water-deep);color:#fff;font-size:14.5px;letter-spacing:.16em;cursor:pointer;font-family:var(--sans);margin-top:6px}
+.login .btn:hover{background:var(--water)}
+.login .msg{font-size:12px;color:#b4483e;text-align:center;min-height:16px;margin:10px 0 0}
+.login .tip{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:18px;line-height:1.9}
+
+.stu-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ava{width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#12636e,#0a414a);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px}
+.stu-name{font-size:19px;font-weight:700;color:var(--water-deep);letter-spacing:.06em}
+.stu-sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.stu-tag{margin-left:auto;font-size:12px;color:#3f7a52;background:#ecf4ee;padding:3px 10px;border-radius:2px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.cell{background:#fff;padding:16px 18px}
+.cell .k{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+.cell .v{font-size:20px;color:var(--water-deep);font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.cell .v small{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:2px}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:500;font-size:11.5px;color:var(--ink-3);padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid #f2eee6;color:var(--ink-2)}
+td.gray{color:#a9b5b9}
+
+.alert{background:#fdf6ea;border-left:3px solid var(--gold);padding:14px 18px;font-size:13.5px;color:#6b5323;margin:18px 0}
+.alert b{color:#4a3a1a}
+@media (max-width:700px){
+  .grid{grid-template-columns:1fr}
+  .card{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>善水教育 · 家长端</span><span>咨询热线 <b>400-826-1730</b></span></div></div>
+
+<div class="head">
+  <div class="wrap">
+    <img src="../assets/logo-icon.png" alt="">
+    <div><div class="t">善水教育 · 家长端</div><div class="s">SHANSHUI PARENT</div></div>
+    <a class="back" href="index.html">← 返回官网</a>
+  </div>
+</div>
+
+<div class="wrap" id="app"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var app = document.getElementById('app');
+  var state = { login:false };
+
+  function renderLogin(){
+    app.innerHTML =
+      '<div class="login">' +
+        '<h1>家长登录</h1>' +
+        '<p class="sub">查询孩子课时、考勤与学习报告</p>' +
+        '<input type="tel" id="phone" placeholder="请输入报名时登记的手机号" maxlength="11">' +
+        '<div class="row">' +
+          '<input type="text" id="code" placeholder="验证码" maxlength="6">' +
+          '<button class="code" type="button" id="codeBtn">获取验证码</button>' +
+        '</div>' +
+        '<button class="btn" type="button" id="go">登 录</button>' +
+        '<p class="msg" id="msg"></p>' +
+        '<p class="tip">如手机号已变更，请联系学管师更新。<br>未绑定学员的号码无法查询。</p>' +
+      '</div>';
+
+    var phone = document.getElementById('phone');
+    var code = document.getElementById('code');
+    var msg = document.getElementById('msg');
+    var sent = false;
+
+    document.getElementById('codeBtn').addEventListener('click', function(){
+      if(!/^1[3-9]\d{9}$/.test(phone.value.trim())){ msg.textContent = '请输入正确的手机号'; return; }
+      sent = true;
+      msg.style.color = '#3f7a52';
+      msg.textContent = '验证码已发送（演示环境：任意 6 位数字）';
+      this.disabled = true;
+      this.textContent = '已发送';
+    });
+
+    document.getElementById('go').addEventListener('click', function(){
+      if(!/^1[3-9]\d{9}$/.test(phone.value.trim())){ msg.style.color='#b4483e'; msg.textContent = '请输入正确的手机号'; return; }
+      if(!sent){ msg.style.color='#b4483e'; msg.textContent = '请先获取验证码'; return; }
+      if(!/^\d{6}$/.test(code.value.trim())){ msg.style.color='#b4483e'; msg.textContent = '请输入 6 位验证码'; return; }
+      state.login = true;
+      renderPanel();
+    });
+  }
+
+  function renderPanel(){
+    app.innerHTML =
+      '<div class="card">' +
+        '<div class="stu-head">' +
+          '<div class="ava">周</div>' +
+          '<div><div class="stu-name">周予安</div><div class="stu-sub">学号 SS-2024-0317 · 城东校区 · 初三（2）班</div></div>' +
+          '<span class="stu-tag">在读</span>' +
+        '</div>' +
+        '<div class="grid">' +
+          '<div class="cell"><div class="k">总课时</div><div class="v">240<small>课时</small></div></div>' +
+          '<div class="cell"><div class="k">已消耗</div><div class="v">238<small>课时</small></div></div>' +
+          '<div class="cell"><div class="k">剩余</div><div class="v" style="color:#b4483e;">2<small>课时</small></div></div>' +
+        '</div>' +
+        '<div class="alert"><b>课时不足提醒：</b>您的孩子剩余课时已不足 3 节，为保证课程连续性，请尽快联系学管师续费。</div>' +
+        '<h2>最近上课记录</h2>' +
+        '<table><thead><tr><th>日期</th><th>课程</th><th>教师</th><th>状态</th></tr></thead><tbody>' +
+          '<tr><td>2026-03-13</td><td>初三数学 · 一对一</td><td>陈立</td><td>已上课</td></tr>' +
+          '<tr><td>2026-03-11</td><td>初三数学 · 一对一</td><td>陈立</td><td>已上课</td></tr>' +
+          '<tr><td>2026-03-09</td><td>初三数学 · 一对一</td><td>陈立</td><td>已上课</td></tr>' +
+          '<tr><td>2026-03-06</td><td>初三数学 · 一对一</td><td>陈立</td><td>已上课</td></tr>' +
+          '<tr><td>2026-03-04</td><td>初三数学 · 一对一</td><td>陈立</td><td>已上课</td></tr>' +
+        '</tbody></table>' +
+        '<p style="font-size:12px;color:#a9b5b9;margin-top:14px;">以上为最近 5 条记录。完整记录请联系学管师查询。</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>缴费记录</h2>' +
+        '<table><thead><tr><th>日期</th><th>项目</th><th>金额</th><th>状态</th></tr></thead><tbody>' +
+          '<tr><td>2024-09-01</td><td>初三数学一对一 · 240 课时</td><td>¥12,800</td><td>已支付</td></tr>' +
+          '<tr><td>2025-09-01</td><td>资料费（秋季）</td><td>¥380</td><td>已支付</td></tr>' +
+        '</tbody></table>' +
+      '</div>';
+  }
+
+  renderLogin();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>善水教育 · 员工平台</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+/* ============================================================
+   善水教育 · 员工平台（登录页）
+   ============================================================ */
+:root{
+  --ink:#15262b;
+  --ink-2:#3d5259;
+  --ink-3:#7a8d93;
+  --water:#0e5c66;
+  --water-deep:#083c45;
+  --gold:#b08a4f;
+  --line:#e2e8e9;
+  --paper:#f4f6f6;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+.stage{display:grid;grid-template-columns:44% 56%;min-height:100vh}
+
+/* ---------- 左侧品牌区 ---------- */
+.brand-pane{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(80% 60% at 70% 10%,rgba(255,238,200,.12),transparent 60%),
+    linear-gradient(155deg,#072f37 0%,#0a4650 45%,#0e5c66 100%);
+  padding:64px 60px;display:flex;flex-direction:column;
+}
+.brand-pane::before{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(70% 60% at 30% 30%,#000 10%,transparent 100%);
+}
+.brand-top{position:relative;display:flex;align-items:center;gap:14px}
+.brand-logo{
+  width:52px;height:52px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;overflow:hidden;flex-shrink:0;
+}
+.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-name{font-family:var(--serif);font-size:24px;letter-spacing:.14em;line-height:1.2}
+.brand-sub{font-size:9.5px;letter-spacing:.3em;color:rgba(255,255,255,.45);margin-top:4px}
+
+.brand-mid{position:relative;margin-top:auto;margin-bottom:auto;padding:60px 0}
+.brand-mid .kicker{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:11.5px;letter-spacing:.24em;color:var(--gold);
+  margin-bottom:22px;
+}
+.brand-mid .kicker::before{content:"";width:32px;height:1px;background:var(--gold)}
+.brand-mid h1{
+  font-family:var(--serif);font-size:clamp(34px,4vw,54px);
+  letter-spacing:.1em;line-height:1.4;font-weight:700;margin:0;
+}
+.brand-mid p{
+  margin-top:24px;max-width:22em;font-size:14px;line-height:2;
+  color:rgba(255,255,255,.55);text-align:justify;
+}
+.brand-foot{position:relative;font-size:11.5px;color:rgba(255,255,255,.3);letter-spacing:.04em;line-height:1.9}
+
+/* ---------- 右侧登录区 ---------- */
+.login-pane{
+  display:grid;place-items:center;padding:48px 40px;
+  background:
+    radial-gradient(70% 50% at 80% 10%,rgba(14,92,102,.05),transparent 60%),
+    #fbfcfc;
+}
+.login-card{width:min(100%,392px)}
+.lc-head{margin-bottom:34px}
+.lc-head h2{
+  font-size:26px;letter-spacing:.1em;margin:0 0 10px;color:var(--water-deep);
+  font-weight:700;
+}
+.lc-head p{font-size:12.5px;color:var(--ink-3);letter-spacing:.02em;margin:0;line-height:1.8}
+
+.field{margin-bottom:18px}
+.field label{
+  display:block;font-size:12px;color:var(--ink-2);letter-spacing:.08em;margin-bottom:8px;
+}
+.field input{
+  width:100%;height:48px;border:1px solid var(--line);background:#fff;
+  padding:0 15px;font-size:14px;color:var(--ink);font-family:var(--sans);
+  border-radius:2px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus{border-color:var(--water);box-shadow:0 0 0 3px rgba(14,92,102,.08)}
+.field input::placeholder{color:#aab8bc}
+
+.btn-login{
+  width:100%;height:50px;margin-top:10px;border:0;border-radius:2px;
+  background:var(--water-deep);color:#fff;font-size:14.5px;letter-spacing:.24em;
+  font-family:var(--sans);cursor:pointer;transition:background .2s;
+}
+.btn-login:hover{background:var(--water)}
+.btn-login:disabled{background:#8fa7ad;cursor:default;letter-spacing:.1em}
+
+.err{
+  margin:14px 0 0;font-size:12.5px;color:#b4483e;min-height:18px;
+  letter-spacing:.02em;transition:opacity .2s;
+}
+.shake{animation:shake .36s}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+
+.lc-foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.lc-foot p{margin:0;font-size:11.5px;color:var(--ink-3);line-height:2}
+.lc-foot .ver{color:#a9b7bb;font-size:11px;margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr}
+  .brand-pane{display:none}
+  .login-pane{padding:40px 24px;min-height:100vh}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- 左侧 -->
+  <aside class="brand-pane">
+    <div class="brand-top">
+      <span class="brand-logo"><img src="../assets/logo-icon.png" alt="善水教育"></span>
+      <div>
+        <div class="brand-name">善水教育</div>
+        <div class="brand-sub">SHANSHUI EDUCATION</div>
+      </div>
+    </div>
+
+    <div class="brand-mid">
+      <div class="kicker">EMPLOYEE PORTAL</div>
+      <h1>员工平台<br>统一登录</h1>
+      <p>本平台仅供善水教育在职员工使用。所有登录与操作记录将被保存，用于教学管理与服务追溯。</p>
+    </div>
+
+    <div class="brand-foot">
+      善水教育咨询有限公司 · 信息中心<br>
+      内部系统，请勿向外部人员提供账号
+    </div>
+  </aside>
+
+  <!-- 右侧 -->
+  <main class="login-pane">
+    <div class="login-card">
+      <div class="lc-head">
+        <h2>员工登录</h2>
+        <p>请使用工号登录。初始密码为本人手机号后六位，首次登录后请及时修改。</p>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="staffId">工号</label>
+          <input type="text" id="staffId" placeholder="例如 SS2024037" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="staffPwd">密码</label>
+          <input type="password" id="staffPwd" placeholder="请输入密码">
+        </div>
+        <button class="btn-login" type="submit" id="loginBtn">登 录</button>
+        <p class="err" id="err"></p>
+      </form>
+
+      <div class="lc-foot">
+        <p>忘记密码请联系人事部 · 分机 8021</p>
+        <p>账号冻结、权限异常请联系信息中心 · 分机 8033</p>
+        <p class="ver">员工平台 v3.2.1 · 2026-11-28 更新</p>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+/* ============================================================
+   账号配置 —— 改这里就行
+   ============================================================ */
+var ACCOUNTS = [
+  { id: 'SS2024037', pwd: '840314', name: '许静', role: '学管师' }
+];
+var HOME = 'staff-home.html';
+
+(function(){
+  'use strict';
+  var form = document.getElementById('loginForm');
+  var idEl = document.getElementById('staffId');
+  var pwdEl = document.getElementById('staffPwd');
+  var btn = document.getElementById('loginBtn');
+  var err = document.getElementById('err');
+  var card = document.querySelector('.login-card');
+
+  function fail(msg){
+    err.textContent = msg;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.textContent = '';
+    var id = idEl.value.trim().toUpperCase();
+    var pwd = pwdEl.value.trim();
+    if(!id){ fail('请输入工号'); idEl.focus(); return; }
+    if(!pwd){ fail('请输入密码'); pwdEl.focus(); return; }
+
+    var hit = null;
+    for(var i=0;i<ACCOUNTS.length;i++){
+      if(ACCOUNTS[i].id.toUpperCase() === id){ hit = ACCOUNTS[i]; break; }
+    }
+    if(!hit){ fail('该工号不存在，请核对后重试。'); return; }
+    if(hit.pwd !== pwd){ fail('密码错误，请重试。'); return; }
+
+    btn.disabled = true;
+    btn.textContent = '正在登录…';
+    try{
+      sessionStorage.setItem('ss_staff', JSON.stringify({id:hit.id, name:hit.name, role:hit.role}));
+    }catch(ex){}
+    setTimeout(function(){ location.href = HOME; }, 700);
+  });
+})();
+</script>
+</body>
+</html>

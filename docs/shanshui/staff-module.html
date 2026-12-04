@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>员工平台 · 善水教育</title>
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<style>
+:root{
+  --ink:#15262b;--ink-2:#41565d;--ink-3:#7a8d93;
+  --water:#0e5c66;--water-deep:#083c45;--water-soft:#e8f1f2;
+  --line:#e5eaeb;--bg:#f4f6f6;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;height:58px;background:var(--water-deep);color:#fff;display:flex;align-items:center;padding:0 26px;gap:14px}
+.top-logo{width:34px;height:34px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.top-logo img{width:100%;height:100%;object-fit:contain}
+.top-name{font-size:14.5px;letter-spacing:.1em;font-weight:600}
+.top-name small{font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.06em;margin-left:10px;font-size:11.5px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:12.5px;color:rgba(255,255,255,.7)}
+.top-right b{color:#fff}
+.top-right .out{border-left:1px solid rgba(255,255,255,.16);padding-left:18px;color:rgba(255,255,255,.55)}
+.layout{display:grid;grid-template-columns:196px 1fr;min-height:calc(100vh - 58px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 0}
+.side a{display:flex;align-items:center;gap:10px;padding:11px 26px;font-size:13.5px;color:var(--ink-2);border-left:2px solid transparent}
+.side a:hover{background:#f7f9f9;color:var(--water-deep)}
+.side a.active{background:var(--water-soft);color:var(--water-deep);border-left-color:var(--water);font-weight:600}
+.side .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+.side .sep{margin:14px 26px;border-top:1px solid var(--line)}
+.main{padding:24px 30px 70px;max-width:1200px}
+.crumb{font-size:12px;color:var(--ink-3);margin-bottom:16px}
+.title{font-size:19px;font-weight:700;color:var(--water-deep);margin-bottom:4px}
+.sub{font-size:12px;color:var(--ink-3);margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);margin-bottom:16px}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.card-h h3{font-size:13.5px;font-weight:600;margin:0}
+.card-h span{font-size:11.5px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;font-weight:500;color:var(--ink-3);padding:11px 18px;background:#fafbfb;border-bottom:1px solid var(--line)}
+td{padding:12px 18px;border-bottom:1px solid #f0f3f3;font-size:13px;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 9px;font-size:11.5px;border-radius:2px}
+.tag.ok{background:#ecf4ee;color:#3f7a52}
+.tag.warn{background:#fdf3e3;color:#9a6b1f}
+.tag.bad{background:#fbeceb;color:#a8423a}
+.tag.gray{background:#eef1f2;color:#5c6f75}
+.note{background:#f7f9f9;border:1px solid var(--line);padding:16px 20px;font-size:13px;color:var(--ink-2);line-height:1.9}
+.note b{color:var(--ink)}
+.empty{padding:30px;text-align:center;color:var(--ink-3);font-size:13px}
+.profile{display:grid;grid-template-columns:120px 1fr;gap:14px 20px;padding:22px;font-size:13.5px}
+.profile .k{color:var(--ink-3)}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{display:flex;overflow-x:auto;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line)}
+  .side a{border-left:0;border-bottom:2px solid transparent;padding:10px 14px;white-space:nowrap}
+  .side .sep{display:none}
+  .main{padding:18px 14px 50px}
+  .top-name small,.top-right .who{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="top-logo"><img src="../assets/logo-icon.png" alt=""></span>
+  <span class="top-name">善水教育 · 员工平台<small>EMPLOYEE PORTAL</small></span>
+  <div class="top-right"><span class="who"><b>许静</b> · 学管师 · 城东校区</span><a class="out" href="staff.html">退出</a></div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="side"></nav>
+  <main class="main">
+    <div class="crumb">员工平台 / <span id="crumb"></span></div>
+    <div class="title" id="title"></div>
+    <div class="sub" id="sub"></div>
+    <div id="body"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var MENU = [
+    { k:'home', n:'工作台', u:'staff-home.html' },
+    { k:'students', n:'学员管理', u:'staff-students.html' },
+    { k:'attendance', n:'考勤管理', u:'staff-module.html?m=attendance' },
+    { k:'renewal', n:'续费提醒', u:'staff-module.html?m=renewal' },
+    { k:'callback', n:'回访记录', u:'staff-module.html?m=callback' },
+    { k:'discipline', n:'违纪处理', u:'staff-module.html?m=discipline' },
+    { k:'', n:'', sep:true },
+    { k:'notice', n:'通知公告', u:'staff-module.html?m=notice' },
+    { k:'profile', n:'个人信息', u:'staff-module.html?m=profile' }
+  ];
+
+  var MOD = {
+    attendance: {
+      crumb:'考勤管理', title:'考勤管理', sub:'城东校区 · 本周（12.01—12.05）',
+      body:
+        '<div class="card"><div class="card-h"><h3>本周考勤异常</h3><span id="abnCount">共 3 条</span></div>' +
+        '<table><thead><tr><th>日期</th><th>学员</th><th>班级</th><th>状态</th><th>备注</th></tr></thead><tbody>' +
+        '<tr class="late-jiahao" data-late="jiahao" style="display:none"><td>12-04</td><td>张嘉豪</td><td>初三（2）班</td><td><span class="tag bad">未到</span></td><td>下午未到，家长称孩子未回家</td></tr>' +
+        '<tr><td>12-04</td><td>周予安</td><td>初三（2）班</td><td><span class="tag warn">请假</span></td><td>家长未接电话</td></tr>' +
+        '<tr><td>12-03</td><td>陈一诺</td><td>初二（1）班</td><td><span class="tag gray">迟到</span></td><td>迟到 15 分钟</td></tr>' +
+        '<tr><td>12-02</td><td>林小满</td><td>高一（3）班</td><td><span class="tag bad">未到</span></td><td>未请假，已联系家长</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note"><b>说明：</b>学员连续 3 次未出勤且未请假的，系统将自动转为「流失预警」，请学管师在 24 小时内跟进。</div>'
+    },
+    renewal: {
+      crumb:'续费提醒', title:'续费提醒', sub:'城东校区 · 剩余课时不足 10 节的学员',
+      body:
+        '<div class="card"><div class="card-h"><h3>待跟进</h3><span>共 5 人</span></div>' +
+        '<table><thead><tr><th>学员</th><th>剩余课时</th><th>最近上课</th><th>家长联系</th><th>状态</th></tr></thead><tbody>' +
+        '<tr><td>周予安</td><td style="color:#a8423a;font-weight:600;">2</td><td>2026-03-13</td><td>未接</td><td><span class="tag bad">超期未续</span></td></tr>' +
+        '<tr><td>赵子涵</td><td>0</td><td>2026-12-04</td><td>已沟通</td><td><span class="tag ok">已续费</span></td></tr>' +
+        '<tr><td>何雨桐</td><td>30</td><td>2026-12-04</td><td>已沟通</td><td><span class="tag ok">正常</span></td></tr>' +
+        '<tr><td>陈一诺</td><td>64</td><td>2026-12-03</td><td>已沟通</td><td><span class="tag ok">正常</span></td></tr>' +
+        '<tr><td>吴俊</td><td>120</td><td>2026-11-20</td><td>未接通</td><td><span class="tag gray">休学</span></td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note"><b>续费话术提醒：</b>「您的孩子剩余课时已不足，为保证课程连续性……」完整话术见《2026 春季班续费政策与话术更新》。</div>'
+    },
+    callback: {
+      crumb:'回访记录', title:'回访记录', sub:'城东校区 · 近 30 天',
+      body:
+        '<div class="card"><div class="card-h"><h3>通话记录</h3><span>共 4 条</span></div>' +
+        '<table><thead><tr><th>时间</th><th>学员</th><th>联系人</th><th>时长</th><th>结果</th></tr></thead><tbody>' +
+        '<tr><td>2026-03-05 17:40</td><td>周予安</td><td>母亲 李女士</td><td>42 分钟</td><td><span class="tag gray">已沟通</span></td></tr>' +
+        '<tr><td>2026-03-02 20:15</td><td>周予安</td><td>母亲 李女士</td><td>未接通</td><td><span class="tag bad">未接</span></td></tr>' +
+        '<tr><td>2026-11-28 15:20</td><td>陈一诺</td><td>父亲 陈先生</td><td>8 分钟</td><td><span class="tag ok">已沟通</span></td></tr>' +
+        '<tr><td>2026-11-26 10:05</td><td>林小满</td><td>母亲 王女士</td><td>12 分钟</td><td><span class="tag ok">已沟通</span></td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note"><b>注意：</b>回访记录需在通话结束后 24 小时内录入，逾期系统将标记为「补录」。</div>'
+    },
+    notice: {
+      crumb:'通知公告', title:'通知公告', sub:'全员可见 · 共 4 条',
+      body:
+        '<div class="card"><div class="card-h"><h3>列表</h3><span>按时间倒序</span></div>' +
+        '<table><thead><tr><th>日期</th><th>标题</th><th>发布部门</th><th>状态</th></tr></thead><tbody>' +
+        '<tr><td>2026-11-28</td><td><a href="#" style="color:#0e5c66">关于员工平台登录系统更新的通知（请各校区学管师留意）</a></td><td>信息中心</td><td><span class="tag ok">已读</span></td></tr>' +
+        '<tr><td>2026-11-20</td><td><a href="#" style="color:#0e5c66">2026 春季班续费政策与话术更新</a></td><td>教学管理部</td><td><span class="tag ok">已读</span></td></tr>' +
+        '<tr><td>2026-11-06</td><td><a href="#" style="color:#0e5c66">关于规范学员考勤记录填写的通知</a></td><td>教学管理部</td><td><span class="tag warn">未读</span></td></tr>' +
+        '<tr><td>2026-10-15</td><td><a href="#" style="color:#0e5c66">城东校区 12 月值班表</a></td><td>城东校区</td><td><span class="tag ok">已读</span></td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note"><b>提示：</b>公告发布后 7 日内未阅读的，将计入部门考核。</div>'
+    },
+    discipline: {
+      crumb:'违纪处理', title:'违纪处理', sub:'城东校区 · 本学期',
+      body:
+        '<div class="card"><div class="card-h"><h3>近期记录</h3><span>共 3 条</span></div>' +
+        '<table><thead><tr><th>日期</th><th>学员</th><th>事由</th><th>处理</th><th>状态</th></tr></thead><tbody>' +
+        '<tr><td>2026-10-28</td><td>张嘉豪</td><td>上课使用手机</td><td>没收 + 约谈 + 检查</td><td><span class="tag ok">已结案</span></td></tr>' +
+        '<tr><td>2026-10-15</td><td>王浩</td><td>迟到 3 次</td><td>口头警告</td><td><span class="tag ok">已结案</span></td></tr>' +
+        '<tr><td>2026-09-30</td><td>李思远</td><td>课堂讲话</td><td>通知家长</td><td><span class="tag ok">已结案</span></td></tr>' +
+        '</tbody></table></div>' +
+
+        '<div class="card"><div class="card-h"><h3>事件详情 · 张嘉豪</h3><span>工单 JG-2026-1028-02</span></div>' +
+        '<div style="padding:20px 22px;font-size:13.5px;line-height:2;color:#41565d;">' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">学员：</b>张嘉豪（初三（2）班，学号 SS-2024-0356，城东校区）</p>' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">时间：</b>2026 年 10 月 28 日 14:20，数学课</p>' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">经过：</b>上课期间使用手机，被任课教师发现。课后由学管师没收手机，约谈 20 分钟。</p>' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">处理：</b>写检查 800 字；通知家长；10 月 29 日家长到校领取手机。</p>' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">处理人：</b>许静</p>' +
+        '</div></div>' +
+
+        '<div class="card"><div class="card-h"><h3>手机检查记录</h3><span>2026-10-28 15:10</span></div>' +
+        '<div style="padding:20px 22px;font-size:13.5px;line-height:2;color:#41565d;">' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">相册：</b>同学照片 47 张，多为课间、午休偷拍，部分配有文字备注。</p>' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">应用：</b>安装有 <a href="../oup/oup.html" style="color:#0e5c66;text-decoration:underline;">偶扑</a>（本地学生论坛），已登录账号 <b>zhangjiahua_0912</b>，密码 <b>zjh0912</b>。</p>' +
+        '<p style="margin:0 0 10px;"><b style="color:#15262b;">聊天：</b>3 个班级群、1 个 6 人小群，群名「城东 f4」。</p>' +
+        '<p style="margin:0 0 4px;color:#9a6b1f;background:#fdf3e3;padding:8px 12px;border-left:3px solid #b08a4f;">备注：照片与聊天记录已备份至学工系统，家长领取手机时已知情。</p>' +
+        '</div></div>' +
+
+        '<div class="note"><b>提示：</b>违纪记录仅限校区内部查看，不得向学员本人或家长以外的人员透露。</div>'
+    },
+    profile: {
+      crumb:'个人信息', title:'个人信息', sub:'员工档案 · 只读',
+      body:
+        '<div class="card"><div class="card-h"><h3>基本资料</h3><span>如需修改请联系人事部</span></div>' +
+        '<div class="profile">' +
+        '<div class="k">姓名</div><div>许静</div>' +
+        '<div class="k">工号</div><div>SS2024037</div>' +
+        '<div class="k">岗位</div><div>学管师</div>' +
+        '<div class="k">所属校区</div><div>城东校区</div>' +
+        '<div class="k">入职时间</div><div>2024-03-04</div>' +
+        '<div class="k">联系电话</div><div>138****8403</div>' +
+        '<div class="k">直接上级</div><div>王莉（教学主管）</div>' +
+        '<div class="k">账号状态</div><div><span class="tag ok">正常</span></div>' +
+        '</div></div>' +
+        '<div class="card"><div class="card-h"><h3>本月绩效</h3><span>2026 年 11 月</span></div>' +
+        '<table><thead><tr><th>指标</th><th>目标</th><th>完成</th><th>达成率</th></tr></thead><tbody>' +
+        '<tr><td>续费率</td><td>70%</td><td>68%</td><td>97%</td></tr>' +
+        '<tr><td>回访完成率</td><td>100%</td><td>96%</td><td>96%</td></tr>' +
+        '<tr><td>学员满意度</td><td>4.5</td><td>4.7</td><td>104%</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note"><b>说明：</b>绩效数据每月 5 日前更新，如有疑问请在 3 个工作日内向人事部提出。</div>'
+    }
+  };
+
+  var m = (new URLSearchParams(location.search)).get('m') || 'attendance';
+  var d = MOD[m] || MOD.attendance;
+
+  document.getElementById('side').innerHTML = MENU.map(function(it){
+    if(it.sep) return '<div class="sep"></div>';
+    var cls = (it.k === m) ? ' class="active"' : '';
+    return '<a href="' + (it.u || 'staff-home.html') + '"' + cls + '><span class="dot"></span>' + it.n + '</a>';
+  }).join('');
+
+  document.getElementById('crumb').textContent = d.crumb;
+  document.getElementById('title').textContent = d.title;
+  document.getElementById('sub').textContent = d.sub;
+  document.getElementById('body').innerHTML = d.body;
+  document.title = d.title + ' · 善水教育员工平台';
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  try{
+    var shown = 0;
+    if(localStorage.getItem('jiahao_missing') === '1'){
+      document.querySelectorAll('[data-late="jiahao"]').forEach(function(el){ el.style.display = ''; });
+    }
+    document.querySelectorAll('table tbody tr').forEach(function(tr){
+      if(tr.offsetParent !== null){ shown++; }
+    });
+    var c = document.getElementById('abnCount');
+    if(c){ c.textContent = '共 ' + shown + ' 条'; }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
