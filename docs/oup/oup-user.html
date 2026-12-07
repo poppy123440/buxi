@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>嘉豪 · 偶扑</title>
-<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
 <style>
 :root{
   --r:#d6001c;--r-deep:#b00017;--r-soft:#fff0f1;
@@ -81,8 +81,10 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
     <div class="p-actions">
-      <button class="btn">发帖</button>
+      <button class="btn" id="btnPost">发帖</button>
       <button class="btn ghost" id="logout">退出登录</button>
+      <button class="btn" id="btnFollow" style="display:none">关注</button>
+      <button class="btn ghost" id="btnDm" style="display:none">私信</button>
     </div>
   </section>
 
@@ -119,10 +121,19 @@ a{color:inherit;text-decoration:none}
   }).join('');
 
   var who = document.getElementById('who');
+  var logged = false;
   try{
     var u = localStorage.getItem('oup_user');
+    logged = !!u;
     if(!u){ who.textContent = '登录'; who.onclick = function(){ location.href = 'oup-login.html'; }; }
   }catch(e){}
+
+  if(!logged){
+    var hide = ['btnPost', 'logout'];
+    hide.forEach(function(id){ var el = document.getElementById(id); if(el) el.style.display = 'none'; });
+    var show = ['btnFollow', 'btnDm'];
+    show.forEach(function(id){ var el = document.getElementById(id); if(el) el.style.display = ''; });
+  }
 
   document.getElementById('logout').addEventListener('click', function(){
     try{ localStorage.removeItem('oup_user'); }catch(e){}
@@ -130,7 +141,7 @@ a{color:inherit;text-decoration:none}
   });
 })();
 </script>
-<script src="../assets/oup-dm.js"></script>
+<script src="assets/oup-dm.js"></script>
 <script>
 (function(){
   'use strict';
