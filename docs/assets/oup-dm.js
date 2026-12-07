@@ -4,6 +4,11 @@
   if(window.__OUP_DM__) return;
   window.__OUP_DM__ = true;
 
+  // 只有登录偶扑之后，号主才会发现被挤下线
+  try{
+    if(!localStorage.getItem('oup_user')) return;
+  }catch(e){ return; }
+
   var SCRIPT = [
     { w:'them', t:'你谁啊？怎么盗我号的，我警告你，我有的是人脉，识相的现在退出去，mlgb 老子摸鱼刷论坛和人对线呢你给我挤下线了' },
     { w:'me',   t:'你是张嘉豪？' },
